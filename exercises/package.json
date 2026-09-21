@@ -1,0 +1,6 @@
+{
+	"name": "pi-learn-exercises",
+	"private": true,
+	"type": "module",
+	"description": "Exercises for the pi agent development learning path. Run npm install @earendil-works/pi-ai @earendil-works/pi-agent-core tsx to add dependencies."
+}

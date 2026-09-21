@@ -1,0 +1,18 @@
+# 练习依赖
+node_modules/
+
+# 练习运行产生的会话文件（stage5 持久化练习会生成 mini-session.jsonl）
+exercises/**/*.jsonl
+
+# 本地密钥，严禁提交
+.env
+.env.*
+
+# 编辑器/系统杂物
+.vscode/
+.idea/
+Thumbs.db
+.DS_Store
+
+# 日志
+*.log
