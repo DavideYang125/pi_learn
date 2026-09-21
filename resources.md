@@ -3,11 +3,11 @@
 ## 官方文档
 
 - pi 项目站与文档：https://pi.dev ，https://pi.dev/docs/latest
-- pi 源码内文档（优先读这些，与你的代码版本严格一致）：
-  - `E:\demo\github\pi\packages\ai\README.md` — pi-ai 完整 API 手册
-  - `E:\demo\github\pi\packages\agent\README.md` — agent 核心，事件序列图
-  - `E:\demo\github\pi\packages\agent\docs\harness.md` — harness 设计
-  - `E:\demo\github\pi\packages\coding-agent\docs\` — extensions / sessions / compaction / sdk / providers / rpc / settings 等专题文档目录
+- pi 源码内文档（优先读这些，与你的代码版本严格一致；路径相对 pi 仓库根目录）：
+  - `packages/ai/README.md` — pi-ai 完整 API 手册
+  - `packages/agent/README.md` — agent 核心，事件序列图
+  - `packages/agent/docs/harness.md` — harness 设计
+  - `packages/coding-agent/docs/` — extensions / sessions / compaction / sdk / providers / rpc / settings 等专题文档目录
 
 ## 作者文章（设计思想一手来源）
 
@@ -32,7 +32,7 @@
 
 - 仓库：https://github.com/deepseek-ai/deepseek-harness
 - 文档站（含中文）：https://deepseek-harness.github.io/deepseek-harness/
-- 本地：`E:\demo\github\deepseek-harness`（专题精读指南见 stage-6）
+- 专题精读指南见本教程 stage-6
 
 ## 本教程的编写依据
 

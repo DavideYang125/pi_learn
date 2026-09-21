@@ -10,7 +10,7 @@
 ## 一次性安装（在本目录执行）
 
 ```bash
-cd /e/demo/github/pi_learn/exercises
+cd <本教程根目录>/exercises
 npm install @earendil-works/pi-ai @earendil-works/pi-agent-core tsx
 ```
 
@@ -30,7 +30,8 @@ npx tsx stage5/01-mini-harness.ts
 stage4 的扩展不在本目录运行，而是加载进 pi：
 
 ```bash
-pi -e /e/demo/github/pi_learn/exercises/stage4/my-first-extension.ts
+# 在 exercises 目录下运行；也可用任意指向该文件的路径
+pi -e ./stage4/my-first-extension.ts
 ```
 
 ## 换模型 / 换厂商

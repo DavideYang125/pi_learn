@@ -2,7 +2,7 @@
 
 ## 定位
 
-pi 的学习主线（阶段 1-5）完成后，用 dsh（`E:\demo\github\deepseek-harness`）做专题精读。dsh 是"一切皆插件 + 工业级全家桶"的另一极：pi 没内置的功能（权限、沙箱、子代理、MCP、计划模式）在 dsh 里都是独立插件包，每个都是现成的进阶案例。
+pi 的学习主线（阶段 1-5）完成后，用 [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness)（下称 dsh）做专题精读。clone 后阅读，路径相对 dsh 仓库根目录。dsh 是"一切皆插件 + 工业级全家桶"的另一极：pi 没内置的功能（权限、沙箱、子代理、MCP、计划模式）在 dsh 里都是独立插件包，每个都是现成的进阶案例。
 
 **不要通读 dsh**。它是开发者预览（0.1.x，明确会有破坏性变更），代码量大（60+ 包、Web 前端、native addon、Cordis 组合框架），通读的投入产出比极低。带着问题按专题读。
 
@@ -12,7 +12,7 @@ pi 的学习主线（阶段 1-5）完成后，用 dsh（`E:\demo\github\deepseek
 
 ## 专题清单（按价值排序）
 
-| 专题 | 读什么（`E:\demo\github\deepseek-harness` 下） | 带着什么问题去 |
+| 专题 | 读什么（相对 dsh 仓库根目录） | 带着什么问题去 |
 |------|------|----------------|
 | 权限与审批 | `packages/guard/`、`docs/subsystems/`（guard 相关） | pi 把权限留给扩展，dsh 做成系统。策略如何声明？审批 UI 和工具执行如何解耦？ |
 | 沙箱 | `packages/sandbox/` | 比 pi 的"容器化文档"进一步：沙箱作为插件如何抽象执行环境？ |

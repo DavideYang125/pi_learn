@@ -28,7 +28,7 @@
 
 ## 阅读清单（按顺序）
 
-| 文件（`E:\demo\github\pi` 下） | 读什么 |
+| 文件（相对 pi 仓库根目录） | 读什么 |
 |------|--------|
 | `packages/coding-agent/docs/extensions.md` | 通读，API 参考 |
 | `exercises/stage4/my-first-extension.ts` | 跑通（见下方示例） |
@@ -82,7 +82,8 @@ export default function (pi: ExtensionAPI) {
 加载与验证：
 
 ```bash
-pi -e /e/demo/github/pi_learn/exercises/stage4/my-first-extension.ts
+# 在本教程根目录执行（路径相对教程根目录，也可用任意指向该文件的路径）
+pi -e exercises/stage4/my-first-extension.ts
 # 进入后输入: /hello pi        （触发命令）
 # 再输入: 数一下 "hello world foo" 有几个词   （触发工具）
 ```

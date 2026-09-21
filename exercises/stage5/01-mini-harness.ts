@@ -2,7 +2,7 @@
  * 阶段 5 毕业项目：Mini Coding Agent（参考骨架）
  *
  * 运行: npx tsx stage5/01-mini-harness.ts [工作目录]
- * 试试: npx tsx stage5/01-mini-harness.ts /e/demo/github/pi_learn
+ * 试试: npx tsx 01-mini-harness.ts <任意项目目录>
  *       > 这个目录里有什么？把所有 md 文件的标题汇总写到 summary.md
  *
  * 已实现（P0）:

@@ -1,7 +1,8 @@
 /**
  * 阶段 4 练习：三合一入门扩展（工具 + 命令 + 事件钩子）
  *
- * 加载: pi -e /e/demo/github/pi_learn/exercises/stage4/my-first-extension.ts
+ * 加载: pi -e <指向本文件的路径>，例如在教程根目录执行:
+ *        pi -e exercises/stage4/my-first-extension.ts
  * （或复制到项目的 .pi/extensions/ 下，/trust 后自动加载）
  *
  * 验证:

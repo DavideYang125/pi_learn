@@ -28,7 +28,7 @@
 
 ## 阅读清单（按顺序）
 
-| 文件（`E:\demo\github\pi` 下） | 读什么 |
+| 文件（相对 pi 仓库根目录） | 读什么 |
 |------|--------|
 | `packages/agent/README.md` | 通读。**两棵事件序列图是本阶段最重要的材料**，逐行标注理解 |
 | `exercises/stage2/01-agent-with-tools.ts` | 跑通（见下方示例） |

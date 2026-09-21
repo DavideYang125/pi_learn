@@ -13,7 +13,6 @@
  */
 
 import { readFile, readdir } from "node:fs/promises";
-import path from "node:path";
 import { Agent, type AgentTool } from "@earendil-works/pi-agent-core";
 import { createModels, Type } from "@earendil-works/pi-ai";
 import { anthropicProvider } from "@earendil-works/pi-ai/providers/anthropic";
@@ -100,7 +99,7 @@ agent.subscribe((event) => {
 });
 
 // ---- 运行 ----
-const target = process.argv[2] ?? path.resolve("../../.."); // 默认看 pi_learn 上层目录，可传参
+const target = process.argv[2] ?? process.cwd(); // 默认当前目录，可传参指定
 console.log(`任务: 总结 ${target} 的目录结构并读取其中的 package.json\n`);
 await agent.prompt(`请总结 ${target} 目录下有什么，并读取你能找到的 package.json，告诉我项目名和依赖数量。`);
 

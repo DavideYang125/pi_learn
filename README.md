@@ -1,6 +1,8 @@
 # Pi Agent 开发学习路线
 
-基于 [pi 源码仓库](https://github.com/earendil-works/pi)（本地路径 `E:\demo\github\pi`）的 agent 开发系统教程。目标：从零理解一个生产级 coding agent 的完整构成，最终能独立造出自己的 mini harness。
+基于 [pi 源码仓库](https://github.com/earendil-works/pi) 的 agent 开发系统教程。目标：从零理解一个生产级 coding agent 的完整构成，最终能独立造出自己的 mini harness。
+
+开始前先 clone 源码：`git clone https://github.com/earendil-works/pi`。本教程所有阅读清单路径均**相对 pi 仓库根目录**。
 
 配套练习代码在 [exercises/](exercises/README.md)，参考资料在 [resources.md](resources.md)。
 
@@ -20,7 +22,7 @@
 ## 学习原则
 
 1. **先跑后读**：每个阶段先把示例代码跑通，再去读源码。源码是答案，不是教材。
-2. **读真路径**：所有阅读清单都是 `E:\demo\github\pi` 下的真实文件。读不懂某个文件时，先看它的测试文件（`packages/*/test/`），测试是最好的用法文档。
+2. **读真路径**：所有阅读清单都是 pi 仓库下的真实文件（路径相对仓库根目录）。读不懂某个文件时，先看它的测试文件（`packages/*/test/`），测试是最好的用法文档。
 3. **改源码验证理解**：在 pi 源码里做小改动（加 console.log、改一个事件名），用 `./pi-test.sh`（Windows 用 `pi-test.ps1`）跑起来观察行为，然后还原。
 4. **每阶段有产出**：不写代码的阅读等于没学。
 

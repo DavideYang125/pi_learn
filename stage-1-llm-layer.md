@@ -26,7 +26,7 @@
 
 ## 阅读清单（按顺序）
 
-| 文件（`E:\demo\github\pi` 下） | 读什么 |
+| 文件（相对 pi 仓库根目录） | 读什么 |
 |------|--------|
 | `packages/ai/README.md` | 通读。Quick Start 和 Tools 两节逐行理解，后面章节（auth、thinking、错误处理）浏览留印象 |
 | `exercises/stage1/01-hello-stream.ts` | 先跑通它（见下方示例） |
