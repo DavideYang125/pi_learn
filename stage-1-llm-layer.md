@@ -37,7 +37,17 @@
 
 ## 示例
 
-两个可运行练习在 `exercises/stage1/`：
+两个可运行练习在 `exercises/stage1/`。
+
+**怎么运行**（在 exercises 目录下执行；`npx tsx 文件.ts` = 用 tsx 工具直接运行 TypeScript，无需编译。前提：已 `npm install`、`.env` 已填 key）：
+
+```powershell
+cd exercises                      # 进入练习目录，之后所有命令都在这里执行
+
+npx tsx stage1/01-hello-stream.ts     # 练习 01：观察全部流式事件
+npx tsx stage1/02-manual-tool-loop.ts # 练习 02：手写工具调用循环
+```
+
 
 ### 01-hello-stream.ts —— 观察所有流式事件
 
@@ -48,7 +58,7 @@ import { type Context } from "@earendil-works/pi-ai";
 import { builtinModels } from "@earendil-works/pi-ai/providers/all";
 
 const models = builtinModels();
-const model = models.getModel("anthropic", "claude-sonnet-4-6");
+const model = models.getModel("deepseek", "deepseek-flash");
 if (!model) throw new Error("model not found");
 
 const context: Context = {

@@ -15,15 +15,22 @@
 import { readFile, readdir } from "node:fs/promises";
 import { Agent, type AgentTool } from "@earendil-works/pi-agent-core";
 import { createModels, Type } from "@earendil-works/pi-ai";
-import { anthropicProvider } from "@earendil-works/pi-ai/providers/anthropic";
+import { deepseekProvider } from "@earendil-works/pi-ai/providers/deepseek";
+
+// 自动加载 exercises/.env（若存在）；没有时依赖 shell 里 export 的环境变量
+try {
+	process.loadEnvFile(new URL("../.env", import.meta.url));
+} catch {
+	// .env 不存在，跳过
+}
 // GLM 用户: import { zaiProvider } from "@earendil-works/pi-ai/providers/zai";
 // 并把下面 setProvider 的参数换成 zaiProvider()，MODEL_ID 用 `pi --list-models glm` 查
 
-const PROVIDER = "anthropic";
-const MODEL_ID = "claude-sonnet-4-6";
+const PROVIDER = "deepseek";
+const MODEL_ID = "deepseek-flash";
 
 const models = createModels();
-models.setProvider(anthropicProvider());
+models.setProvider(deepseekProvider());
 const model = models.getModel(PROVIDER, MODEL_ID);
 if (!model) throw new Error(`Model not found: ${PROVIDER}/${MODEL_ID}`);
 

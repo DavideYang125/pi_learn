@@ -81,10 +81,10 @@ export default function (pi: ExtensionAPI) {
 
 加载与验证：
 
-```bash
-# 在本教程根目录执行（路径相对教程根目录，也可用任意指向该文件的路径）
-pi -e exercises/stage4/my-first-extension.ts
-# 进入后输入: /hello pi        （触发命令）
+```powershell
+# 在 exercises 目录下执行（和其他练习的位置一致；也可用任意指向该文件的路径）
+pi -e ./stage4/my-first-extension.ts
+# 进入 pi 后输入: /hello pi        （触发命令）
 # 再输入: 数一下 "hello world foo" 有几个词   （触发工具）
 ```
 

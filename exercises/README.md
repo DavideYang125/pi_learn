@@ -3,9 +3,16 @@
 ## 环境要求
 
 - Node >= 22.19
-- 一个 API key（二选一）：
-  - `export ANTHROPIC_API_KEY=sk-ant-...`
-  - GLM Coding Plan 用户：`export ZAI_API_KEY=...`（国内版：`ZAI_CODING_CN_API_KEY`，provider 名 `zai-coding-cn`）
+- 一个 API key，填入 `exercises/.env`（模板见同目录 `.env.example`；`.env` 已被 gitignore，不会提交）：
+
+```bash
+# exercises/.env —— 按手头的 key 填，可多填
+ZAI_API_KEY=              # GLM Coding Plan 国际版（provider: zai）
+ZAI_CODING_CN_API_KEY=    # GLM Coding Plan 国内版（provider: zai-coding-cn）
+DEEPSEEK_API_KEY=         # DeepSeek（provider: deepseek）
+```
+
+练习代码启动时自动加载 `exercises/.env`；不放文件、直接在 shell 里 `export` 同名变量也可以。
 
 ## 一次性安装（在本目录执行）
 
@@ -20,30 +27,37 @@ npm install @earendil-works/pi-ai @earendil-works/pi-agent-core tsx
 
 ## 运行
 
-```bash
-npx tsx stage1/01-hello-stream.ts
-npx tsx stage1/02-manual-tool-loop.ts
-npx tsx stage2/01-agent-with-tools.ts
-npx tsx stage5/01-mini-harness.ts
+**所有命令都在 exercises 目录下执行**。`npx tsx 文件.ts` 的意思是：用 tsx 这个小工具直接运行 TypeScript 文件，不需要先编译——对 TS 不熟也不用管编译这件事。
+
+```powershell
+cd exercises    # 先进入本目录，下面所有命令都从这里执行
+
+npx tsx stage1/01-hello-stream.ts       # 流式事件观察（第一个跑这个）
+npx tsx stage1/02-manual-tool-loop.ts   # 手写工具调用循环
+npx tsx stage2/01-agent-with-tools.ts   # Agent 类 + 多工具（可加参数指定目录）
+npx tsx stage5/01-mini-harness.ts       # mini coding agent REPL（/quit 退出，/cost 看花费）
 ```
 
-stage4 的扩展不在本目录运行，而是加载进 pi：
+stage4 的扩展不是独立程序，而是加载进 pi 本体运行：
 
-```bash
-# 在 exercises 目录下运行；也可用任意指向该文件的路径
+```powershell
+# 同样在 exercises 目录下执行
 pi -e ./stage4/my-first-extension.ts
+# 进入 pi 后：/hello 触发命令；"数一下 xxx 有几个词" 触发工具
 ```
 
 ## 换模型 / 换厂商
 
-每个练习文件顶部都有两个常量：
+每个练习文件顶部都有两个常量（当前默认 DeepSeek）：
 
 ```typescript
-const PROVIDER = "anthropic";
-const MODEL_ID = "claude-sonnet-4-6";
+const PROVIDER = "deepseek";
+const MODEL_ID = "deepseek-flash";
 ```
 
-换成 GLM 时：`PROVIDER = "zai"`（国内订阅 `zai-coding-cn`），模型 ID 先用 `pi --list-models glm` 查（模型目录随版本刷新，不要猜 ID）。provider 注册也要相应换成本目录导入的对应工厂（如 `zaiProvider`），见 `packages/ai/README.md` 的 Provider Factories 一节。
+模型 ID 以本地目录为准（模型目录随版本刷新，不要猜 ID）：查 `node_modules/@earendil-works/pi-ai/dist/providers/data/deepseek.json` 这类文件，或看 `packages/ai/README.md`。
+
+换成 GLM 时：`PROVIDER = "zai"`（国内订阅 `zai-coding-cn`），模型 ID 用 `pi --list-models glm` 查（先在 pi 里 /login 对应厂商）。stage2/stage5 用的是 `createModels()` 选择性注册，provider 工厂导入也要相应换（如 `zaiProvider`），见 `packages/ai/README.md` 的 Provider Factories 一节；stage1 用 `builtinModels()` 注册全部 provider，只改常量即可。
 
 ## 文件清单
 

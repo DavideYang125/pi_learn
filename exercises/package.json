@@ -2,5 +2,10 @@
 	"name": "pi-learn-exercises",
 	"private": true,
 	"type": "module",
-	"description": "Exercises for the pi agent development learning path. Run npm install @earendil-works/pi-ai @earendil-works/pi-agent-core tsx to add dependencies."
+	"description": "Exercises for the pi agent development learning path. Run npm install @earendil-works/pi-ai @earendil-works/pi-agent-core tsx to add dependencies.",
+	"dependencies": {
+		"@earendil-works/pi-agent-core": "^1.4.0",
+		"@earendil-works/pi-ai": "^1.4.0",
+		"tsx": "^4.23.15"
+	}
 }

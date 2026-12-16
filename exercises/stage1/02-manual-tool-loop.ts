@@ -16,8 +16,15 @@
 import { Type, type Context, type Tool } from "@earendil-works/pi-ai";
 import { builtinModels } from "@earendil-works/pi-ai/providers/all";
 
-const PROVIDER = "anthropic";
-const MODEL_ID = "claude-sonnet-4-6";
+// 自动加载 exercises/.env（若存在）；没有时依赖 shell 里 export 的环境变量
+try {
+	process.loadEnvFile(new URL("../.env", import.meta.url));
+} catch {
+	// .env 不存在，跳过
+}
+
+const PROVIDER = "deepseek";
+const MODEL_ID = "deepseek-flash";
 
 const models = builtinModels();
 const model = models.getModel(PROVIDER, MODEL_ID);

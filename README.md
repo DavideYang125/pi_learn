@@ -4,7 +4,7 @@
 
 开始前先 clone 源码：`git clone https://github.com/earendil-works/pi`。本教程所有阅读清单路径均**相对 pi 仓库根目录**。
 
-配套练习代码在 [exercises/](exercises/README.md)，参考资料在 [resources.md](resources.md)。
+配套练习代码在 [exercises/](exercises/README.md)，参考资料在 [resources.md](resources.md)，**学习方法是必读的 [how-to-learn.md](how-to-learn.md)**。
 
 ## 路线总览
 

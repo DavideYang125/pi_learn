@@ -40,14 +40,23 @@
 
 `exercises/stage2/01-agent-with-tools.ts` 核心结构：
 
+**怎么运行**（在 exercises 目录下执行；可选参数是要分析的目录，不传就用当前目录）：
+
+```powershell
+cd exercises
+
+npx tsx stage2/01-agent-with-tools.ts              # 分析 exercises 目录本身
+npx tsx stage2/01-agent-with-tools.ts <某项目目录>   # 让 agent 去读你指定的任何项目
+```
+
 ```typescript
 import { Agent, type AgentTool } from "@earendil-works/pi-agent-core";
 import { createModels, Type } from "@earendil-works/pi-ai";
-import { anthropicProvider } from "@earendil-works/pi-ai/providers/anthropic";
+import { deepseekProvider } from "@earendil-works/pi-ai/providers/deepseek";
 
 const models = createModels();
-models.setProvider(anthropicProvider());
-const model = models.getModel("anthropic", "claude-sonnet-4-6");
+models.setProvider(deepseekProvider());
+const model = models.getModel("deepseek", "deepseek-flash");
 if (!model) throw new Error("Model not found");
 
 const readFileTool: AgentTool = {

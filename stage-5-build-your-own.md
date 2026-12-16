@@ -36,12 +36,16 @@ mini-harness.ts
 └── 压缩（练习）     超过 N 条消息时调 models.complete 生成 summary 并裁剪
 ```
 
-运行：
+**怎么运行**（在 exercises 目录下执行；可选参数是工作目录，不传就用当前目录）：
 
-```bash
-cd exercises/stage5
-npx tsx 01-mini-harness.ts
-# 试试: 这个目录里有哪些包？把它们的 package.json 版本汇总成表格写到 /tmp/versions.md
+```powershell
+cd exercises
+
+npx tsx stage5/01-mini-harness.ts
+# 或指定一个工作目录让它操作：
+npx tsx stage5/01-mini-harness.ts <某项目目录>
+# 进去后试试: 这个目录里有哪些包？把它们的 package.json 版本汇总成表格写到 versions.md
+# /cost 看累计花费，/quit 退出
 ```
 
 ## 实现要点与提示
